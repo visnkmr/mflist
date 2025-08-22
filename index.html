@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mutual Funds & Debt Funds Tracker</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <h1>Mutual Funds & Debt Funds Tracker</h1>
+        <p>Track current prices and performance of all available funds</p>
+        <nav>
+            <a href="index.html">💰 Mutual Funds</a>
+            <a href="stocks.html">📈 Stocks</a>
+        </nav>
+    </header>
+
+    <main>
+        <div class="controls">
+            <input type="text" id="searchInput" placeholder="Search funds...">
+            <select id="fundTypeFilter">
+                <option value="all">All Funds</option>
+                <option value="equity">Equity Funds</option>
+                <option value="debt">Debt Funds</option>
+                <option value="hybrid">Hybrid Funds</option>
+            </select>
+
+            <div class="provider-filter">
+                <div class="provider-toggle" id="providerToggle">
+                    <span>Filter by Provider</span>
+                    <span class="toggle-arrow">▼</span>
+                </div>
+                <div class="provider-options" id="providerOptions" style="display: none;">
+                    <div class="provider-checkboxes" id="providerCheckboxes">
+                        <!-- Provider checkboxes will be populated here -->
+                    </div>
+                    <div class="provider-actions">
+                        <button id="selectAllProviders">Select All</button>
+                        <button id="clearProviders">Clear All</button>
+                    </div>
+                </div>
+            </div>
+
+            <button id="refreshBtn">Refresh Prices</button>
+        </div>
+
+        <div id="loading" class="loading">Loading funds data...</div>
+        <div id="error" class="error hidden"></div>
+
+        <div id="stats" class="stats">
+            <div class="stat-card">
+                <h3>Total Funds</h3>
+                <span id="totalFunds">0</span>
+            </div>
+            <div class="stat-card">
+                <h3>Equity Funds</h3>
+                <span id="equityFunds">0</span>
+            </div>
+            <div class="stat-card">
+                <h3>Debt Funds</h3>
+                <span id="debtFunds">0</span>
+            </div>
+        </div>
+
+        <div id="fundsContainer" class="funds-container">
+            <!-- Funds will be populated here -->
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
