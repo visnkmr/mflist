@@ -419,39 +419,94 @@ class FundTracker {
     extractProviderFromName(fundName) {
         const name = fundName.toLowerCase();
 
-        // Common fund provider patterns
+        // Comprehensive fund provider patterns - ordered by specificity
         const providerPatterns = [
+            // Multi-word providers (most specific first)
+            { pattern: /\baditya birla sun life\b/, provider: 'Aditya Birla Sun Life' },
+            { pattern: /\bfranklin templeton\b/, provider: 'Franklin Templeton' },
+            { pattern: /\bmotilal oswal\b/, provider: 'Motilal Oswal' },
+            { pattern: /\bbaroda bnp paribas\b/, provider: 'Baroda BNP Paribas' },
+            { pattern: /\bcanara robeco\b/, provider: 'Canara Robeco' },
+            { pattern: /\bbajaj finserv\b/, provider: 'Bajaj Finserv' },
+            { pattern: /\bquant mutual\b/, provider: 'Quant Mutual' },
+            { pattern: /\b360 one\b/, provider: '360 ONE' },
+            { pattern: /\bjm financial\b/, provider: 'JM Financial' },
+            { pattern: /\bparag parikh\b/, provider: 'Parag Parikh' },
+            { pattern: /\bpgim india\b/, provider: 'PGIM India' },
+            { pattern: /\btrust mf\b/, provider: 'Trust MF' },
+            { pattern: /\bbank of india\b/, provider: 'Bank of India' },
+            { pattern: /\bshriram mutual\b/, provider: 'Shriram Mutual' },
+
+            // Two-word providers
+            { pattern: /\bhdfc mutual\b/, provider: 'HDFC' },
+            { pattern: /\bsbi mutual\b/, provider: 'SBI' },
+            { pattern: /\bicici prudential\b/, provider: 'ICICI Prudential' },
+            { pattern: /\bkotak mahindra\b/, provider: 'Kotak Mahindra' },
+            { pattern: /\bdsp mutual\b/, provider: 'DSP' },
+            { pattern: /\buti mutual\b/, provider: 'UTI' },
+            { pattern: /\bunion mutual\b/, provider: 'Union' },
+            { pattern: /\bwhiteoak capital\b/, provider: 'WhiteOak' },
+            { pattern: /\biti mutual\b/, provider: 'ITI' },
+            { pattern: /\bsignet india\b/, provider: 'Signet' },
+            { pattern: /\btaurus mutual\b/, provider: 'Taurus' },
+            { pattern: /\bvaibhav mutual\b/, provider: 'Vaibhav' },
+            { pattern: /\bshakti pumps\b/, provider: 'Shakti' },
+            { pattern: /\bpurusottam mutual\b/, provider: 'Purusottam' },
+
+            // Single-word providers
             { pattern: /\bhdfc\b/, provider: 'HDFC' },
             { pattern: /\bsbi\b/, provider: 'SBI' },
-            { pattern: /\bicici\b/, provider: 'ICICI' },
+            { pattern: /\bicici\b/, provider: 'ICICI Prudential' },
             { pattern: /\baxis\b/, provider: 'Axis' },
-            { pattern: /\bkotak\b/, provider: 'Kotak' },
-            { pattern: /\b Reliance\b/, provider: 'Reliance' },
-            { pattern: /\bNippon\b/, provider: 'Nippon' },
-            { pattern: /\bFranklin\b/, provider: 'Franklin Templeton' },
-            { pattern: /\bAditya Birla\b/, provider: 'Aditya Birla' },
-            { pattern: /\bMirae\b/, provider: 'Mirae' },
-            { pattern: /\bDSP\b/, provider: 'DSP' },
-            { pattern: /\bTata\b/, provider: 'Tata' },
-            { pattern: /\bUTI\b/, provider: 'UTI' },
-            { pattern: /\bSundaram\b/, provider: 'Sundaram' },
-            { pattern: /\bL&T\b/, provider: 'L&T' },
-            { pattern: /\bIDFC\b/, provider: 'IDFC' },
-            { pattern: /\bCanara\b/, provider: 'Canara' },
-            { pattern: /\bInvesco\b/, provider: 'Invesco' },
-            { pattern: /\bMotilal\b/, provider: 'Motilal Oswal' }
+            { pattern: /\bkotak\b/, provider: 'Kotak Mahindra' },
+            { pattern: /\brel\w*\b/, provider: 'Reliance' },
+            { pattern: /\bnippon\b/, provider: 'Nippon' },
+            { pattern: /\bfranklin\b/, provider: 'Franklin Templeton' },
+            { pattern: /\bmirae\b/, provider: 'Mirae' },
+            { pattern: /\bdsp\b/, provider: 'DSP' },
+            { pattern: /\btata\b/, provider: 'Tata' },
+            { pattern: /\buti\b/, provider: 'UTI' },
+            { pattern: /\bsundaram\b/, provider: 'Sundaram' },
+            { pattern: /\bidfc\b/, provider: 'IDFC' },
+            { pattern: /\bcanara\b/, provider: 'Canara Robeco' },
+            { pattern: /\binvesco\b/, provider: 'Invesco' },
+            { pattern: /\bmotilal\b/, provider: 'Motilal Oswal' },
+            { pattern: /\bbajaj\b/, provider: 'Bajaj Finserv' },
+            { pattern: /\bedelweiss\b/, provider: 'Edelweiss' },
+            { pattern: /\bquant\b/, provider: 'Quant Mutual' },
+            { pattern: /\bhsbc\b/, provider: 'HSBC' },
+            { pattern: /\bmahindra\b/, provider: 'Mahindra' },
+            { pattern: /\bnavi\b/, provider: 'Navi' },
+            { pattern: /\bppfas\b/, provider: 'PPFAS' },
+            { pattern: /\bquantum\b/, provider: 'Quantum' },
+            { pattern: /\bshriram\b/, provider: 'Shriram' },
+            { pattern: /\blic\b/, provider: 'LIC' },
+            { pattern: /\babs\b/, provider: 'Aditya Birla Sun Life' },
+            { pattern: /\bnj\b/, provider: 'NJ' },
+            { pattern: /\btru\b/, provider: 'TRU' },
+            { pattern: /\bunion\b/, provider: 'Union' }
         ];
 
+        // Test each pattern
         for (const { pattern, provider } of providerPatterns) {
             if (pattern.test(name)) {
                 return provider;
             }
         }
 
-        // If no specific provider found, try to extract from the beginning
+        // Enhanced fallback: Extract from beginning of fund name
         const words = fundName.split(' ');
         if (words.length >= 2) {
-            return words.slice(0, 2).join(' ');
+            const firstTwoWords = words.slice(0, 2).join(' ');
+            // Check if it looks like a proper provider name
+            if (firstTwoWords.length > 3 && !firstTwoWords.toLowerCase().includes('fund')) {
+                return firstTwoWords;
+            }
+        }
+
+        // Last resort: First word if it's substantial
+        if (words.length > 0 && words[0].length > 3) {
+            return words[0];
         }
 
         return 'Other';
